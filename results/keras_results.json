@@ -1,0 +1,13 @@
+{
+  "target": "price_m2",
+  "keras_test_mae_per_m2": 14.3,
+  "linear_test_mae_per_m2": 14.0,
+  "forest_test_mae_per_m2": 11.8,
+  "baseline_test_mae_per_m2": 17.3,
+  "keras_test_mae_month_pln": 864,
+  "linear_test_mae_month_pln": 886,
+  "forest_test_mae_month_pln": 729,
+  "baseline_test_mae_month_pln": 1042,
+  "closest": "forest",
+  "summary": "Test MAE per m\u00b2: network 14.3, linear regression 14.0, forest 11.8, baseline 17.3. The forest is closest. As a monthly bill that is 864 PLN, against 886 for the line and 729 for the forest. The network learned from 169 offers. Training loss falls further than validation loss: the network fits those offers more tightly than new ones. The highest validation price is 216 PLN/m\u00b2 (median 96)."
+}
