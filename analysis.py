@@ -4,6 +4,7 @@ Every function takes the clean table from load_data() (tools.py).
 app.py calls these functions in section 3 "What the data shows".
 """
 import matplotlib.pyplot as plt
+from scipy import stats
 
 
 def describe_stats(data):
@@ -50,3 +51,25 @@ def chart_one_district(data, district):
     ax.set_ylabel("Price per m² (PLN)")
     ax.set_title(f"{district}: price per m² vs size")
     return fig
+
+
+def ttest_metro(data):
+    """t-test - metro within 10 min vs no metro.
+    We only use districts where at least one flat in our data is near the metro.
+    In the other districts there is no metro at all, so comparing them would
+    partly measure the difference between districts, not the metro."""
+    metro_districts = data[data["metro"] == 1]["district"].unique()
+    data = data[data["district"].isin(metro_districts)]
+
+    metro = data[data["metro"] == 1]["price_m2"]
+    no_metro = data[data["metro"] == 0]["price_m2"]
+    result = stats.ttest_ind(metro, no_metro)
+    if result.pvalue < 0.05:
+        sentence = (f"In districts with a metro, flats near it cost more per m² "
+                    f"({metro.mean():.0f} vs {no_metro.mean():.0f} PLN).")
+    else:
+        sentence = (f"In districts with a metro, we cannot say that flats near it cost more per m² "
+                    f"({metro.mean():.0f} vs {no_metro.mean():.0f} PLN).")
+    return {"H0": "In districts with a metro, the mean price per m² is the same with and without the metro within 10 min.",
+            "p": result.pvalue,
+            "sentence": sentence}
