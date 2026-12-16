@@ -53,6 +53,19 @@ def chart_one_district(data, district):
     return fig
 
 
+def anova_districts(data):
+    """ANOVA - is the price per m² different in different districts?"""
+    groups = [data[data["district"] == d]["price_m2"] for d in data["district"].unique()]
+    result = stats.f_oneway(*groups)
+    if result.pvalue < 0.05:
+        sentence = "The price per m² is different in different districts, so the district matters."
+    else:
+        sentence = "We cannot say that the price per m² is different in different districts."
+    return {"H0": "The mean price per m² is the same in every district.",
+            "p": result.pvalue,
+            "sentence": sentence}
+
+
 def ttest_metro(data):
     """t-test - metro within 10 min vs no metro.
     We only use districts where at least one flat in our data is near the metro.
