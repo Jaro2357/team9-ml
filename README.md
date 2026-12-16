@@ -20,9 +20,9 @@ Written on 10.12.2026, before collecting any data.
 
 ## Data plan
 
-**Source.** Rental offers copied by hand from otodom.pl, olx.pl and gratka.pl. We don't use a scraper. If the same flat is posted on more than one site, we keep it once.
+**Source.** Rental offers copied by hand from otodom.pl, olx.pl and gratka.pl. We don't use a scraper. If the same flat is posted on more than one site, we keep it once. *Update 14.12: in the end all offers come from otodom.pl. It had more than enough offers in every district, and one site means one format for every row.*
 
-**Districts.** 9 districts, 3 per person, at least 20 offers per district (about 180 in total). If the results are unclear, we collect up to 30 per district.
+**Districts.** 9 districts, 3 per person, at least 20 offers per district (about 180 in total). If the results are unclear, we collect up to 30 per district. *Update 14.12: we collected 30 per district (270 offers) and removed one office listing that didn't match our criteria, so the raw file `data/warszawa_wynajem_2026-12-09.csv` has 269 offers.*
 
 | Person | Districts |
 |---|---|
